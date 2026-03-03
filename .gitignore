@@ -1,1 +1,65 @@
-myworld
+# -------------------
+# Python / Django
+# -------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+*.db
+*.log
+*.pot
+*.py[cod]
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+*.coverage
+*.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+venv/
+env/
+ENV/
+*.env
+
+# Django specific
+*.mo
+local_settings.py
+media/
+staticfiles/
+
+# -------------------
+# Node / React
+# -------------------
+node_modules/
+npm-debug.log*
+yarn-error.log*
+build/
+dist/
+.DS_Store
+
+# -------------------
+# Docker
+# -------------------
+docker-compose.override.yml
+*.env  # sensitive files
+**/Dockerfile  # optional if you don't want to track Dockerfiles
+**/docker-compose.override.yml
+
+# -------------------
+# IDE / OS
+# -------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+.DS_Store
+
+# -------------------
+# Misc
+# -------------------
+*.log
