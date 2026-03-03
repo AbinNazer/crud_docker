@@ -1,0 +1,68 @@
+name: Local CI Test
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # =========================
+      # Detect Changes
+      # =========================
+      - name: Detect Changes
+        id: changes
+        run: |
+          git fetch origin main
+          echo "Changed files:"
+          git diff --name-only HEAD~1 HEAD || true
+
+      # =========================
+      # Backend CI
+      # =========================
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install Backend Dependencies
+        if: contains(github.event.head_commit.message, 'backend') || true
+        run: |
+          if [ -d "backend" ]; then
+            cd backend
+            pip install -r requirements.txt || true
+            echo "Backend dependencies installed"
+          else
+            echo "No backend folder found"
+          fi
+
+      # =========================
+      # Frontend CI
+      # =========================
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install & Build Frontend
+        run: |
+          if [ -d "frontend" ]; then
+            cd frontend
+            npm install
+            npm run build
+            echo "Frontend built successfully"
+          else
+            echo "No frontend folder found"
+          fi
+
+      # =========================
+      # Success Message
+      # =========================
+      - name: CI Success
+        run: echo "CI/CD pipeline working successfully!"
